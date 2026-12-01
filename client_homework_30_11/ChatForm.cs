@@ -40,8 +40,7 @@ namespace client_homework_30_11
                 _ = ReceiveMessages();
             };
         }
-
-        // type: 0 = текст, 1 = картинка
+        
         private void SendToServer(byte type, byte[] payload)
         {
             byte[] data = new byte[payload.Length + 1];
@@ -70,8 +69,7 @@ namespace client_homework_30_11
             pbPhoto.Image?.Dispose();
             pbPhoto.Image = Image.FromStream(new MemoryStream(photo));
         }
-
-        // Уменьшаем картинку, пока JPEG не станет меньше 60 КБ (лимит UDP ~64 КБ)
+        
         private byte[] ShrinkImage(string path)
         {
             using (var original = Image.FromFile(path))
